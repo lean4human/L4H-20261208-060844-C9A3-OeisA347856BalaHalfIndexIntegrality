@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-060844-C9A3-OeisA347856BalaHalfIndexIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the real number\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\cdot\\frac{(n/2)!}{(3n/2)!}.\n$$\n\nProve that $a(n)\\in\\mathbb{Z}$ for every such $n$.",
+          "title": "Bala’s integrality conjecture for the half-integer factorial ratio (OEIS A347856)",
+          "value": "The even indices recover a classical integer factorial ratio. The odd indices test whether integrality persists when the factorial ratio is extended to half-integer arguments by the gamma function."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义实数\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\cdot\\frac{(n/2)!}{(3n/2)!}.\n$$\n\n证明对每个这样的 $n$ 都有 $a(n)\\in\\mathbb{Z}$。",
+          "title": "Bala 的半整数阶乘比整性猜想（OEIS A347856）",
+          "value": "偶数下标还原为一个经典的整数阶乘比。奇数下标检验用伽马函数将阶乘比延拓到半整数自变量后，整性是否仍然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A347856, %N (factorial ratio), %C (Gamma convention and the integrality conjecture), %O (offset 0), and %A (Peter Bala, September 17, 2021).",
+        "path": "README.md",
+        "prior_credit": "The even-index sequence is OEIS A295433, V. I. Vasyunin’s integral factorial ratio listed by J. W. Bober in Table 2, entry 3. Roberto Blanco Gómez proved the full A347856 assertion for positive indices in Corollary 1.5 of DOI 10.5281/zenodo.23426707 (preprint dated October 16, 2026, Zenodo publication date October 17, 2026). The zero term is 1. TrureTuring independently proves the whole proposition in Lean, including zero, at revision 6a75e45ffa17e072af804ba14016546336421869.",
+        "revision": "1f823dd425bd08212fb65c8cb467b5a2faeacc7c",
+        "sha256": "316c6ed4c95d955314e28f00fd6b468aa407835f57bbc85aa8b0a6bffd061bfd"
+      },
+      "state": "preparing",
+      "target_digest": "c1624362192c01bcc5d3d322a49e99eddf3e6dac279ee612a55c2e2cc7dd0a69"
+    }
+  }
 }
