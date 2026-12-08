@@ -1,3 +1,25 @@
+# Bala’s integrality conjecture for the half-integer factorial ratio (OEIS A347856)
+
+## Original statement
+
+For each nonnegative integer $n$, define the real number
+
+$$
+a(n)=\frac{(6n)!}{(4n)!\,n!}\cdot\frac{(n/2)!}{(3n/2)!}.
+$$
+
+Prove that $a(n)\in\mathbb{Z}$ for every such $n$.
+
+## Source or original work
+
+OEIS A347856, %N (factorial ratio), %C (Gamma convention and the integrality conjecture), %O (offset 0), and %A (Peter Bala, September 17, 2021). Roberto Blanco Gómez later proved the integrality in Corollary 1.5 of his 2026 Zenodo preprint.
+
+## Definitions and assumptions
+
+The index $n$ ranges over the nonnegative integers, starting at $0$. For nonnegative real $x$, use $x!=\Gamma(1+x)$, where $\Gamma$ is the real gamma function on positive arguments. This gives the ordinary factorial at integer arguments, including $0!=1$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
