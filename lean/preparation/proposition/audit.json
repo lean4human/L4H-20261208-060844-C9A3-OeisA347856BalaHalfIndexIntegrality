@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 both factorial quotients are 1, and the integer witness is 1.",
+      "clause": "zero-based-domain",
+      "conclusion": "The same requirement applies at every natural index.",
+      "definitions": "Lean ℕ is the source domain of nonnegative indices.",
+      "dependencies": "Lean natural numbers and the compiled zero-index example.",
+      "hypotheses": "The source offset is 0,2, with 0 the first index. The target imposes no condition on parity or primality.",
+      "nonvacuity": "The domain includes zero and arbitrarily large odd and even indices.",
+      "quantifiers": "Every natural index is quantified, including zero.",
+      "scope_and_credit": "OEIS revision 2 NAME and OFFSET, with the same domain in revision 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three factorials at n=0 equal 1.",
+      "clause": "ordinary-factorial-quotient",
+      "conclusion": "This is the first factor in the sequence definition.",
+      "definitions": "The numerator is (6n)! and the denominator is (4n)! times n!. The factorials are cast before real division.",
+      "dependencies": "Mathlib Nat.factorial and the real number field.",
+      "hypotheses": "The integer arguments 6n, 4n and n are nonnegative.",
+      "nonvacuity": "The denominator is a product of positive factorials.",
+      "quantifiers": "The factorial quotient is taken at the same universally quantified index.",
+      "scope_and_credit": "OEIS revision 2 and revision 18 NAME. At n=2m, the entire expression is Bober Table 2 entry 3, with vectors [12,1] and [8,3,2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the quotient is Gamma(1)/Gamma(1)=1.",
+      "clause": "fractional-factorial-quotient",
+      "conclusion": "These arguments preserve the source ratio at odd and even indices.",
+      "definitions": "The two factorials are evaluated as Gamma(1+n/2) and Gamma(1+3n/2). This quotient multiplies the ordinary factorial quotient.",
+      "dependencies": "Mathlib Real.Gamma and the gamma convention in the pinned TrureTuring ffact definition.",
+      "hypotheses": "Both gamma arguments are at least 1.",
+      "nonvacuity": "Gamma is positive at these arguments, so the denominator is nonzero.",
+      "quantifiers": "The gamma factor is defined for each natural index and uses real division by 2.",
+      "scope_and_credit": "OEIS revision 18 NAME and COMMENTS, and the frozen Definitions and assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness z=1 works at zero.",
+      "clause": "integer-value",
+      "conclusion": "The equality uses the complete real factorial product and proves the conjecture in the positive direction.",
+      "definitions": "Membership in the integers inside the reals is expressed by equality with an integer cast.",
+      "dependencies": "The compiled TrureTuring result proves the definitionally equal claim. Its axioms are propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The conclusion is unconditional over the source domain.",
+      "nonvacuity": "Lean checks a witness at every index through the pinned result and separately checks the zero value.",
+      "quantifiers": "An integer witness may depend on the natural index n.",
+      "scope_and_credit": "Peter Bala inserted the explicit integrality conjecture in OEIS revision 3 on October 3, 2021. The entry credits his September 17, 2021 submission. Blanco Gómez proves positive-index integrality in Corollary 1.5 and Table 1 of DOI 10.5281/zenodo.23426707.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "445a5a6bd2255c05d780ee55a1bd3dd9939bb7fbef71db5f3c229a56909710bd",
+  "repository": "lean4human/L4H-20261208-060844-C9A3-OeisA347856BalaHalfIndexIntegrality",
+  "reviewer_operation": "site-review-_wcBF9ButJypZr7JPb1-htvaYahAqk8NZVlb8lp6-No",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the production English manuscript, Chinese statement and Lean target with the full OEIS A347856 entry at revision 18 and the revision 2 and 3 history. The four clauses account for the complete definition, all indices and the integer-cast conclusion. Corollary 1.5, Table 1 and the proof on page 6 of the fixed Zenodo preprint supply the written settlement for positive indices. The zero value and definitional equality to the pinned upstream claim were checked in Lean. The other two A347856 conjectures concern different conclusions.",
+  "source_digest": "316c6ed4c95d955314e28f00fd6b468aa407835f57bbc85aa8b0a6bffd061bfd",
+  "target_id": "proposition"
+}
