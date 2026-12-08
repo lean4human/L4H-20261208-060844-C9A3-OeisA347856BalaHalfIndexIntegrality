@@ -24,6 +24,30 @@
           "value": "偶数下标还原为一个经典的整数阶乘比。奇数下标检验用伽马函数将阶乘比延拓到半整数自变量后，整性是否仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Offset 0 includes n=0, where ordinary factorials and Gamma(1) equal 1. The source also gives a(1)=20, and the target includes all later odd and even terms.",
+        "correspondence": {
+          "conclusion": "For every index the value is the real cast of an integer.",
+          "correspondence": "The fixed Target.lean uses Nat.factorial, real division, the exact gamma arguments and an existential integer witness. Its proposition is definitionally equal to the independently compiled upstream claim.",
+          "definitions": "The source product has ordinary factorial ratio (6n)!/((4n)! n!) and real gamma ratio Gamma(1+n/2)/Gamma(1+3n/2).",
+          "hypotheses": "The index ranges over all nonnegative integers. Both gamma arguments are positive.",
+          "reviewer": "site-review-_wcBF9ButJypZr7JPb1-htvaYahAqk8NZVlb8lp6-No",
+          "scope": "This is the A347856 COMMENTS integrality conjecture. The FORMULA supercongruence and generating-function algebraicity are separate propositions.",
+          "source_statement": "The exact factorial ratio appears in NAME, the gamma convention and integrality appear in COMMENTS, and the initial index follows from OFFSET 0,2. The production statement and its Chinese translation express these clauses."
+        },
+        "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The independently compiled proof uses TrureTuring 6a75e45ffa17e072af804ba14016546336421869 and D5.S3.Arith.FactorialRatio.OeisA347856BalaHalfIndexIntegral.result.",
+        "domains": "The index is a natural number, the witness an integer, and the factorial ratio a real number.",
+        "evidence": {
+          "audit_sha256": "ee47ce0b81f59cdab735a2a7beade39efde99a4e745562fce4d1f0bc3169b6d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "445a5a6bd2255c05d780ee55a1bd3dd9939bb7fbef71db5f3c229a56909710bd"
+        },
+        "nonvacuity": "Every factor in the two denominators is strictly positive on the source domain. The proposition requires an integer witness at each index.",
+        "preparer": "site-publication-1f823dd425bd08212fb65c8cb467b5a2faeacc7c",
+        "reviewer": "site-review-_wcBF9ButJypZr7JPb1-htvaYahAqk8NZVlb8lp6-No",
+        "source_sha256": "316c6ed4c95d955314e28f00fd6b468aa407835f57bbc85aa8b0a6bffd061bfd",
+        "target_digest": "c1624362192c01bcc5d3d322a49e99eddf3e6dac279ee612a55c2e2cc7dd0a69"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "1f823dd425bd08212fb65c8cb467b5a2faeacc7c",
         "sha256": "316c6ed4c95d955314e28f00fd6b468aa407835f57bbc85aa8b0a6bffd061bfd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1624362192c01bcc5d3d322a49e99eddf3e6dac279ee612a55c2e2cc7dd0a69"
     }
   }
